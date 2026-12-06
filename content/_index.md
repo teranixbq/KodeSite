@@ -7,7 +7,7 @@ photo: profile.jpg
 education:
   - name: Universitas Nusa Mandiri
     period: Sep 2025–Present
-    detail: Master's degree
+    detail: Master's degree, Informatics
   - name: Universitas Nusa Mandiri
     period: Aug 2020–Aug 2024
     detail: Bachelor's degree, Informatics
