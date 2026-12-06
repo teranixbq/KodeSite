@@ -1,20 +1,29 @@
 [[main]]
-    # Top-level menu entry
-    identifier = "project"
-    name = "Projects"
-    url = "/projects/"
-    weight = 1
+  name = 'Profile'
+  pageRef = '/'
+  identifier = 'profile'
+  weight = 10
 
 [[main]]
-    identifier = "about"
-    name = "About"
-    url = "/about/"
-    weight = 2
-
+  name = 'Projects'
+  pageRef = '/projects'
+  identifier = 'projects'
+  weight = 20
 
 [[main]]
-    # Top-level menu entry
-    identifier = "blog"
-    name = "Blog"
-    url = "/blog/"
-    weight = 3
+  name = 'Certificates'
+  pageRef = '/certificates'
+  identifier = 'certificates'
+  weight = 30
+
+[[main]]
+  name = 'Blog'
+  pageRef = '/blog'
+  identifier = 'blog'
+  weight = 40
+
+[[main]]
+  name = 'Paper'
+  pageRef = '/paper'
+  identifier = 'paper'
+  weight = 50

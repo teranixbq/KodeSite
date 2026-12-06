@@ -1,0 +1,29 @@
+{{ define "main" }}
+  <header class="page-head"><h1 class="page-title">{{ .Title }}</h1></header>
+  {{ with .RegularPages.ByDate.Reverse }}
+    <div data-archive="6">
+      {{ if gt (len .) 6 }}{{ partial "search.html" (dict "id" "projects" "label" "Search projects" "hint" "Project name or technology") }}{{ end }}
+      <ul class="gallery" id="projects" data-rows>
+        {{ range . }}
+          <li data-search="{{ .Title }}{{ with .Params.techstack }} {{ delimit . ` ` }}{{ end }}">
+            <a class="gallery-item" data-project href="{{ .RelPermalink }}">
+              {{ partial "project-image.html" . }}
+              <span class="row-title">{{ .Title }}</span>
+              <time class="meta" datetime="{{ .Date.Format `2006-01-02` }}">{{ .Date.Format "2 Jan 2006" }}</time>
+            </a>
+          </li>
+        {{ end }}
+      </ul>
+      {{ partial "archive-end.html" (dict "label" "Project pages" "empty" "No matching projects. Try a different name or technology.") }}
+    </div>
+    <dialog class="project-dialog" aria-labelledby="project-dialog-title">
+      <header class="dialog-head">
+        <h2 id="project-dialog-title">Project details</h2>
+        <button class="plain-button" type="button" data-close autofocus>Close</button>
+      </header>
+      <div class="dialog-body" tabindex="0" role="region" aria-label="Project documentation" data-project-body></div>
+    </dialog>
+  {{ else }}
+    <p class="notice">No projects are listed yet.</p>
+  {{ end }}
+{{ end }}

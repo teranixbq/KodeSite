@@ -1,0 +1,53 @@
+{{ define "main" }}
+  <h1 class="visually-hidden">{{ .Title }}</h1>
+  {{ with .Params.education }}
+    <section class="resume-group" aria-labelledby="education">
+      <h2 id="education" class="index-heading"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m2 7.5 8-4 8 4-8 4-8-4Zm3.5 1.8V14c2.5 2 6.5 2 9 0V9.3M18 7.5v5"/></svg> Education</h2>
+      <ul class="ruled-list">
+        {{ range . }}
+          <li class="resume-entry">
+            <h3>{{ .name }}</h3>
+            {{ with .period }}<p class="meta resume-date">{{ . }}</p>{{ end }}
+            {{ with .detail }}<p class="resume-detail meta">{{ . }}</p>{{ end }}
+          </li>
+        {{ end }}
+      </ul>
+    </section>
+  {{ end }}
+  <section class="resume-group" aria-labelledby="experience">
+    <h2 id="experience" class="index-heading"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="6" width="15" height="10.5" rx="1.5"/><path d="M7 6V4.5h6V6M2.5 10.5h15m-7.5 0v2"/></svg> Work experience</h2>
+    {{ with .Params.experience }}
+      <ul class="ruled-list">
+        {{ range . }}
+          <li class="resume-entry">
+            <h3>{{ .role }}</h3>
+            {{ with .period }}<p class="meta resume-date">{{ . }}</p>{{ end }}
+            <div class="resume-detail">
+              {{ if or .company .employment }}<p class="meta">{{ .company }}{{ if and .company .employment }} · {{ end }}{{ .employment }}</p>{{ end }}
+              {{ with .location }}<p class="meta">{{ . }}</p>{{ end }}
+              {{ with .detail }}<p>{{ . }}</p>{{ end }}
+            </div>
+          </li>
+        {{ end }}
+      </ul>
+    {{ else }}
+      <p class="notice">Work history is not listed here yet. <a href="{{ site.Params.linkedin }}">View LinkedIn profile</a>.</p>
+    {{ end }}
+  </section>
+  {{ with .Params.training }}
+    <section class="resume-group" aria-labelledby="training">
+      <h2 id="training" class="index-heading"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3.5" y="3.5" width="13" height="13" rx="1.5"/><path d="m6.5 8 1 1 2-2m2 1h2m-7 4 1 1 2-2m2 1h2"/></svg> Training</h2>
+      <ul class="ruled-list">
+        {{ range . }}
+          <li><details name="training">
+            <summary class="disclosure training-summary">
+              <span class="training-label"><strong>{{ .name }}</strong>{{ with .topic }}<span class="meta">{{ . }}</span>{{ end }}</span>
+              {{ with .period }}<span class="meta training-date">{{ . }}</span>{{ end }}
+            </summary>
+            {{ with .detail }}<div class="disclosure-body"><p>{{ . }}</p></div>{{ end }}
+          </details></li>
+        {{ end }}
+      </ul>
+    </section>
+  {{ end }}
+{{ end }}

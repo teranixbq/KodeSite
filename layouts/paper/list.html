@@ -1,0 +1,26 @@
+{{ define "main" }}
+  <header class="page-head archive-head"><h1 class="page-title">{{ .Title }}</h1></header>
+  {{ with hugo.Data.scholar.entries }}
+    <div data-archive="10">
+      <table class="paper-table" aria-label="Publications">
+        <thead><tr class="meta"><th scope="col">Title</th><th scope="col">Cited by</th><th scope="col">Year</th></tr></thead>
+        <tbody id="publications" data-rows>
+          {{ range . }}
+            <tr>
+              <td>
+                <a class="paper-title" href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .title }}</a>
+                {{ with .authors }}<p class="meta">{{ . }}</p>{{ end }}
+                {{ with .venue }}<p class="meta">{{ . }}</p>{{ end }}
+              </td>
+              <td>{{ with .citations }}{{ . }}{{ end }}</td>
+              <td>{{ with .year }}<time datetime="{{ . }}">{{ . }}</time>{{ end }}</td>
+            </tr>
+          {{ end }}
+        </tbody>
+      </table>
+      {{ partial "archive-end.html" (dict "label" "Publication pages" "empty" "No publications are listed yet.") }}
+    </div>
+  {{ else }}
+    <p class="notice">No publication snapshot is available yet.</p>
+  {{ end }}
+{{ end }}
