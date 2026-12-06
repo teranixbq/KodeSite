@@ -3,7 +3,7 @@ title: Profile
 description: Backend development with Go, APIs, and cloud computing.
 name_lines: [Hanief Fathul, Bahri Ahmad]
 location: Indonesia
-photo: profile.jpg
+photo: portrait.jpg
 education:
   - name: Universitas Nusa Mandiri
     period: Sep 2025–Present
