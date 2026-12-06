@@ -1,0 +1,6 @@
+/dist/
+/public/
+/resources/_gen/
+/.source-cache/
+/.hugo_build.lock
+__pycache__/

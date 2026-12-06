@@ -1,0 +1,50 @@
+{{ define "main" }}
+  <header class="page-head"><h1 class="page-title">{{ .Title }}</h1></header>
+  {{ with .Params.certificates }}
+    {{ $certificates := . }}
+    {{ $issuers := slice }}
+    {{ range sort . "issued" "desc" }}{{ $issuers = $issuers | append .issuer }}{{ end }}
+    <ul class="ruled-list">
+      {{ range uniq $issuers }}
+        {{ $items := where $certificates "issuer" . }}
+        <li><details name="issuer">
+          <summary class="disclosure issuer">
+            {{ $issuer := . }}
+            {{ $logo := false }}
+            {{ with $.Params.issuer_logos }}
+              {{ with index . (lower $issuer) }}
+                {{ $logo = $.Resources.GetMatch . }}
+              {{ end }}
+            {{ end }}
+            <span class="issuer-mark" aria-hidden="true">{{ with $logo }}<img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="">{{ else }}{{ substr $issuer 0 2 | upper }}{{ end }}</span>
+            <strong>{{ . }}</strong>
+            <span class="meta" aria-label="{{ len $items }} {{ if eq (len $items) 1 }}certificate{{ else }}certificates{{ end }}">{{ len $items }}</span>
+          </summary>
+          <ul class="certificate-list disclosure-body">
+            {{ range sort $items "issued" "desc" }}
+              <li class="certificate-entry">
+                {{ $url := .url }}
+                {{ with .document }}{{ with $.Resources.GetMatch . }}{{ $url = .RelPermalink }}{{ end }}{{ end }}
+                {{ if $url }}
+                  <a href="{{ $url }}" target="_blank" rel="noopener noreferrer">{{ .name }} <span aria-hidden="true">↗</span></a>
+                {{ else }}
+                  <span>{{ .name }}</span>
+                {{ end }}
+                {{ if or .issued .expires }}
+                  <span class="meta certificate-dates">
+                    {{ with .issued }}
+                      Issued <time datetime="{{ . }}">{{ if eq (len .) 7 }}{{ time.Format "Jan 2006" (printf "%s-01" .) }}{{ else }}{{ time.Format "2 Jan 2006" . }}{{ end }}</time>
+                    {{ end }}
+                    {{ with .expires }}<span>Valid through <time datetime="{{ time.Format `2006-01-02` . }}">{{ time.Format "2 Jan 2006" . }}</time></span>{{ end }}
+                  </span>
+                {{ end }}
+              </li>
+            {{ end }}
+          </ul>
+        </details></li>
+      {{ end }}
+    </ul>
+  {{ else }}
+    <p class="notice">No certificates are listed here yet. <a href="{{ site.Params.linkedin_certificates }}">View certificates on LinkedIn</a>.</p>
+  {{ end }}
+{{ end }}

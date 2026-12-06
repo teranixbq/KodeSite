@@ -1,0 +1,13 @@
+{{ define "main" }}
+  <header class="page-head">
+    <a class="small-link" href="{{ .CurrentSection.RelPermalink }}">All projects</a>
+    <h1 class="page-title">{{ .Title }}</h1>
+  </header>
+  <div class="project-content" data-project-content>
+    {{ with .Params.summary }}<p>{{ . }}</p>{{ end }}
+    {{ with .Params.techstack }}<p class="meta">{{ delimit . ", " }}</p>{{ end }}
+    {{ with .Params.source_url }}<a class="small-link" href="{{ . }}" target="_blank" rel="noopener noreferrer">View repository on GitHub <span aria-hidden="true">↗</span></a>{{ end }}
+    {{ partial "project-image.html" . }}
+    <div class="prose project-markdown">{{ .Content }}</div>
+  </div>
+{{ end }}

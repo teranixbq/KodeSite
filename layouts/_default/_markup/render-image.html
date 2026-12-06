@@ -1,0 +1,6 @@
+{{ $label := .PlainText }}
+{{ with .Page.Resources.GetMatch .Destination }}
+  <img src="{{ .RelPermalink }}" alt="{{ $label }}" width="{{ .Width }}" height="{{ .Height }}" loading="lazy" decoding="async">
+{{ else }}
+  {{ if findRE `^https?://` .Destination }}<a href="{{ .Destination }}" class="markdown-image-link">{{ $label | default "View image" }}</a>{{ end }}
+{{ end }}

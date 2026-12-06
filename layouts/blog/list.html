@@ -1,0 +1,28 @@
+{{ define "main" }}
+  <header class="page-head archive-head"><h1 class="page-title">{{ .Title }}</h1></header>
+  {{ $entries := slice }}
+  {{ range slice "kodeteks" "sgeemu" }}
+    {{ with index hugo.Data . }}{{ $entries = $entries | append .entries }}{{ end }}
+  {{ end }}
+  {{ if $entries }}
+    <div data-archive="6">
+      {{ partial "search.html" (dict "id" "articles" "label" "Search articles" "hint" "Title or source") }}
+      <ul class="gallery" id="articles" data-rows>
+        {{ range $index, $entry := sort $entries "date" "desc" }}
+          <li data-search="{{ .title }} {{ .source }}">
+            <a class="gallery-item" href="{{ .url }}" target="_blank" rel="noopener noreferrer">
+              {{ with $entry.thumbnail }}
+                <img class="cover article-cover" src="{{ . }}" width="1280" height="700" alt="" {{ if eq $index 0 }}fetchpriority="high"{{ else }}loading="lazy"{{ end }} decoding="async" referrerpolicy="no-referrer">
+              {{ end }}
+              <span class="row-title">{{ .title }}</span>
+              <span class="article-meta meta"><time datetime="{{ .date }}">{{ time.Format "2 Jan 2006" .date }}</time><span>{{ .source }}</span></span>
+            </a>
+          </li>
+        {{ end }}
+      </ul>
+      {{ partial "archive-end.html" (dict "label" "Article pages" "empty" "No matching articles. Try a different title or source.") }}
+    </div>
+  {{ else }}
+    <p class="notice">No article snapshot is available yet. Read on <a href="https://www.kodeteks.com/">KodeTeks</a> or <a href="https://www.sgeemu.com/">Sgeemu</a>.</p>
+  {{ end }}
+{{ end }}

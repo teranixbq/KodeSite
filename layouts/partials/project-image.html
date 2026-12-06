@@ -1,0 +1,5 @@
+{{ with .Params.feature_image }}
+  {{ with $.Resources.GetMatch . }}
+    <img class="cover" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ if eq $.Kind `page` }}{{ $.Params.feature_image_alt }}{{ end }}" decoding="async"{{ if eq $.Kind "page" }} fetchpriority="high"{{ end }}>
+  {{ end }}
+{{ end }}

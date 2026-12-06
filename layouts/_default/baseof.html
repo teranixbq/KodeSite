@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="{{ site.Language.Locale }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if .IsPage }}{{ .Title }} | {{ else if .IsSection }}{{ .Title }} | {{ else if eq .Kind "404" }}Page not found | {{ end }}{{ site.Title }}</title>
+  <meta name="description" content="{{ .Description | default site.Params.description }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  {{ with site.Home.Params.photo }}
+    {{ with resources.Get . }}
+      {{ $icon := .Fill "64x64 Center png" }}
+      <link rel="icon" type="image/png" href="{{ $icon.RelPermalink }}">
+    {{ end }}
+  {{ end }}
+  <script>try{const t=localStorage.getItem('hfba-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}</script>
+  {{ with resources.Get "portfolio.css" | minify | fingerprint }}
+    <link rel="stylesheet" href="{{ .RelPermalink }}">
+  {{ end }}
+  {{ with resources.Get "portfolio.js" | minify | fingerprint }}
+    <script src="{{ .RelPermalink }}" defer></script>
+  {{ end }}
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+    <svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.8 12.4A7.1 7.1 0 0 1 7.6 3.2a7.1 7.1 0 1 0 9.2 9.2Z"/></svg>
+    <svg class="sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.25"/><path d="M10 2.5v2m0 11v2m7.5-7.5h-2m-11 0h-2m12.8-5.3-1.4 1.4m-7.8 7.8-1.4 1.4m10.6 0-1.4-1.4M6.1 6.1 4.7 4.7"/></svg>
+  </button>
+  <div class="shell">
+    {{ partial "sidebar.html" . }}
+    <div class="portfolio">
+      <main id="main-content" tabindex="-1">
+        {{ block "main" . }}{{ end }}
+      </main>
+      <footer class="foot">
+        <p class="meta">By teranixbq · Built with Hugo</p>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>
