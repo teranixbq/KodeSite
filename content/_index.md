@@ -6,7 +6,11 @@ location: Indonesia
 photo: profile.jpg
 education:
   - name: Universitas Nusa Mandiri
-    detail: Informatics
+    period: Sep 2025–Present
+    detail: Master's degree
+  - name: Universitas Nusa Mandiri
+    period: Aug 2020–Aug 2024
+    detail: Bachelor's degree, Informatics
 experience:
   - role: OutSystems Developer
     company: PT. Perkasa Pilar Utama
