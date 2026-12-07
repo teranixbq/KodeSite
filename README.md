@@ -70,6 +70,7 @@ One `[[main]]` entry per page with `name`, `pageRef`, `identifier`, and `weight`
 | Key | Purpose |
 | --- | --- |
 | `photo` | Image path under `assets/`. Rendered as a 384px circular avatar and as the favicon. |
+| `photo_dark` | Optional portrait for dark mode. Same 384px crop, so the avatar keeps one size across themes. Falls back to `photo` when unset. |
 | `name_lines` | Sidebar name, one line per list item. |
 | `location` | Shown under the name. |
 | `education` | List of `name`, `period`, `detail`. |

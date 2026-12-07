@@ -2,7 +2,13 @@
   {{ with site.Home.Params.photo }}
     {{ with resources.Get . }}
       {{ $photo := .Fill "384x384 Center webp" }}
-      <img class="profile-photo" src="{{ $photo.RelPermalink }}" width="{{ $photo.Width }}" height="{{ $photo.Height }}" alt="Portrait of {{ site.Title }}" fetchpriority="high">
+      <img class="profile-photo photo-light" src="{{ $photo.RelPermalink }}" width="{{ $photo.Width }}" height="{{ $photo.Height }}" alt="Portrait of {{ site.Title }}" fetchpriority="high">
+    {{ end }}
+  {{ end }}
+  {{ with site.Home.Params.photo_dark }}
+    {{ with resources.Get . }}
+      {{ $photo := .Fill "384x384 Center webp" }}
+      <img class="profile-photo photo-dark" src="{{ $photo.RelPermalink }}" width="{{ $photo.Width }}" height="{{ $photo.Height }}" alt="Portrait of {{ site.Title }}" fetchpriority="high">
     {{ end }}
   {{ end }}
   <p class="profile-name">{{ with site.Home.Params.name_lines }}{{ range . }}<span>{{ . }}</span> {{ end }}{{ else }}{{ site.Title }}{{ end }}</p>

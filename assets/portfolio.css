@@ -72,6 +72,14 @@ main { min-width: 0; }
 .skip-link:not(:focus) { clip-path: inset(50%); }
 
 .profile-photo { inline-size: clamp(7.5rem, 17vw, 12rem); aspect-ratio: 1; margin: 0 auto 1rem; border: 1px solid var(--rule); border-radius: 50%; object-fit: cover; }
+.photo-dark { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .photo-light { display: none; }
+  :root:not([data-theme]) .photo-dark { display: block; }
+}
+:root[data-theme='dark'] .photo-light { display: none; }
+:root[data-theme='dark'] .photo-dark { display: block; }
+:root[data-theme='light'] .photo-dark { display: none; }
 .profile-name { font-size: clamp(1.25rem, 5.5vw, 2.5rem); font-weight: 700; letter-spacing: -.045em; line-height: 1.16; }
 .profile-location { margin-top: .5rem; }
 .profile-controls { margin-block: 1.25rem .5rem; border-block: 1px solid var(--rule); }
