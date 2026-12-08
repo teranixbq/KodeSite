@@ -31,13 +31,15 @@ python3 -m unittest discover -s scripts
 | --- | --- |
 | `layouts/` | Templates. `index.html` is the profile page; `projects/`, `certificates/`, `blog/`, and `paper/` hold the section layouts. |
 | `assets/` | `portfolio.css`, `portfolio.js`, and `portrait.jpg`. |
-| `static/` | IBM Plex Mono woff2 files, the OFL licence, and `CNAME`. |
+| `static/` | IBM Plex Mono fonts, OFL licence, paper texture, and `CNAME`. |
 | `content/` | Profile, project bundles, and the certificate list. |
 | `data/` | Blog and Paper snapshots. Seeds a fresh CI cache and lets builds run offline. |
 | `scripts/` | Snapshot fetcher and its tests. |
 | `.github/workflows/hugo.yaml` | Build and deploy to GitHub Pages. |
 
 ## Settings
+
+Light is the default theme. The toggle remembers the selected theme in the browser. Light mode uses a subtle grain to match the printed portfolio layout. A soft diagonal wave fades between themes, including the portrait, without moving the page. Reduced-motion settings and browsers without View Transitions switch immediately.
 
 ### `config/_default/hugo.toml`
 
