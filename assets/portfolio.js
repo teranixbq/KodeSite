@@ -1,14 +1,40 @@
 const root = document.documentElement;
 const themeToggle = document.querySelector('.theme-toggle');
-const preference = matchMedia('(prefers-color-scheme: dark)');
-const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : preference.matches;
+const isDark = () => root.dataset.theme === 'dark';
 const showTheme = () => themeToggle.setAttribute('aria-pressed', String(isDark()));
-themeToggle.addEventListener('click', () => {
-  root.dataset.theme = isDark() ? 'light' : 'dark';
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let themeTransition;
+
+function setTheme(theme) {
+  root.dataset.theme = theme;
   showTheme();
-  try { localStorage.setItem('hfba-theme', root.dataset.theme); } catch {}
+  try { localStorage.setItem('hfba-theme', theme); } catch {}
+}
+
+themeToggle.addEventListener('click', async () => {
+  if (themeTransition) {
+    themeTransition.skipTransition();
+    await themeTransition.updateCallbackDone;
+    setTheme(isDark() ? 'light' : 'dark');
+    return;
+  }
+
+  const theme = isDark() ? 'light' : 'dark';
+  if (!document.startViewTransition || reducedMotion.matches || !CSS.supports('mask-position', '0% 0%')) {
+    setTheme(theme);
+    return;
+  }
+
+  themeTransition = document.startViewTransition(() => {
+    root.dataset.themeWave = theme;
+    setTheme(theme);
+  });
+  themeTransition.ready.catch(() => {});
+  themeTransition.finished.then(() => {
+    delete root.dataset.themeWave;
+    themeTransition = undefined;
+  });
 });
-preference.addEventListener('change', showTheme);
 showTheme();
 themeToggle.hidden = false;
 

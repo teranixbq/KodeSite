@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" preserveAspectRatio="none">
+  <filter id="soft-edge" x="-50%" y="-50%" width="200%" height="200%">
+    <feGaussianBlur stdDeviation="8"/>
+  </filter>
+  <path fill="white" filter="url(#soft-edge)" d="M-80-80H320L263-29C216 10 227 51 177 74S103 109 98 140 51 158 40 192-8 230-39 274L-80 320Z"/>
+</svg>

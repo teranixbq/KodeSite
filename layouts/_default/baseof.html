@@ -13,6 +13,7 @@
     {{ end }}
   {{ end }}
   <script>try{const t=localStorage.getItem('hfba-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}</script>
+  <link rel="preload" as="image" href="{{ "textures/theme-wave.svg" | relURL }}" media="(prefers-reduced-motion: no-preference)">
   {{ with resources.Get "portfolio.css" | minify | fingerprint }}
     <link rel="stylesheet" href="{{ .RelPermalink }}">
   {{ end }}
