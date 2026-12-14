@@ -1,0 +1,3 @@
+{{- /* Page title icon in a chip: same paths as the original nav icons. */ -}}
+{{- $id := . -}}
+<span class="title-icon" aria-hidden="true"><svg viewBox="0 0 20 20">{{ if eq $id "projects" }}<path d="M2.5 5.5h5l1.7 2h8.3v9h-15Z"/>{{ else if eq $id "certificates" }}<rect x="2.5" y="4" width="15" height="12" rx="1"/><path d="M5.5 8h6m-6 3h3m2.5.5 1.5 1.5 2.5-3"/>{{ else if eq $id "blog" }}<path d="M5 2.5h7l3 3V17.5H5zM12 2.5v3h3M7.5 9h5m-5 3h5m-5 3h3"/>{{ else if eq $id "paper" }}<rect x="3.5" y="3" width="13" height="14" rx="1"/><path d="M6.5 6.5h7m-7 7v-3m3.5 3V9m3.5 4.5V11"/>{{ else if eq $id "notfound" }}<circle cx="9" cy="9" r="5"/><path d="M13 13l4.5 4.5"/>{{ else }}<circle cx="10" cy="6" r="3"/><path d="M4 17v-1a6 6 0 0 1 12 0v1Z"/>{{ end }}</svg></span>

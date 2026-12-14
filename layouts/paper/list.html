@@ -1,5 +1,5 @@
 {{ define "main" }}
-  <header class="page-head archive-head"><h1 class="page-title">{{ .Title }}</h1></header>
+  <header class="page-head archive-head"><h1 class="page-title">{{ partial "section-icon.html" "paper" }}<span>{{ .Title }}</span></h1></header>
   {{ with hugo.Data.scholar.entries }}
     <div data-archive="10">
       <table class="paper-table" aria-label="Publications">

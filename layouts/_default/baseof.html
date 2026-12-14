@@ -17,7 +17,13 @@
   {{ with resources.Get "portfolio.css" | minify | fingerprint }}
     <link rel="stylesheet" href="{{ .RelPermalink }}">
   {{ end }}
+  {{ with resources.Get "book3d.css" | minify | fingerprint }}
+    <link rel="stylesheet" href="{{ .RelPermalink }}">
+  {{ end }}
   {{ with resources.Get "portfolio.js" | minify | fingerprint }}
+    <script src="{{ .RelPermalink }}" defer></script>
+  {{ end }}
+  {{ with resources.Get "book3d.js" | minify | fingerprint }}
     <script src="{{ .RelPermalink }}" defer></script>
   {{ end }}
 </head>
