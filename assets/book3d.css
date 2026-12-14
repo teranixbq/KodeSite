@@ -4,15 +4,15 @@
    stepped pixel shadows, and original elements lifting on hover. */
 :root {
   --book-ry: 0deg;
-  --book-rx: 1.2deg;
-  --hinge: 2.6deg;
+  --book-rx: .5deg;
+  --hinge: 1.4deg;
   --spine: calc(24% + 1.15rem);
   --page-edge: #c9c0a4;
   --page-edge-2: #a79d7d;
-  --cover: #205c3d;
-  --cover-dark: #17452c;
-  --spine-shade: rgba(44, 44, 44, .17);
-  --desk: #e9edde;
+  --cover: #e9e5d9;
+  --cover-dark: #d8d2c0;
+  --spine-shade: rgba(44, 44, 44, .10);
+  --desk: #edeae3;
   /* Pixel-3D visual language: light/dark bevels + stepped extrusion */
   --px-hi: rgba(255, 255, 255, .55);
   --px-lo: rgba(44, 44, 44, .16);
@@ -20,9 +20,9 @@
 :root[data-theme='dark'] {
   --page-edge: #383838;
   --page-edge-2: #262626;
-  --cover: #143a28;
-  --cover-dark: #0a2116;
-  --spine-shade: rgba(255, 255, 255, .07);
+  --cover: #222222;
+  --cover-dark: #171717;
+  --spine-shade: rgba(255, 255, 255, .05);
   --desk: #050505;
   --px-hi: rgba(255, 255, 255, .10);
   --px-lo: rgba(0, 0, 0, .45);
@@ -31,12 +31,12 @@
 html { overflow-x: clip; }
 body {
   perspective: 1700px;
-  perspective-origin: 50% 16%;
+  perspective-origin: 50% 30%;
   overflow-x: clip;
   background:
     radial-gradient(ellipse 90% 55% at 50% -5%, rgba(255, 255, 255, .55), transparent 60%),
-    radial-gradient(circle at 12% 8%, rgba(32, 92, 61, .10), transparent 42%),
-    radial-gradient(circle at 88% 4%, rgba(217, 164, 65, .10), transparent 40%),
+    radial-gradient(circle at 12% 8%, rgba(120, 110, 90, .08), transparent 42%),
+    radial-gradient(circle at 88% 4%, rgba(160, 140, 100, .08), transparent 40%),
     repeating-conic-gradient(rgba(44, 44, 44, .035) 0% 25%, transparent 0% 50%) 0 0 / 6px 6px,
     var(--grain) var(--desk);
 }
@@ -56,21 +56,16 @@ body {
 .shell::before {
   content: '';
   position: absolute;
-  inset: -30px -44px -36px;
+  inset: -26px -38px -32px;
   z-index: 0;
   background:
-    repeating-conic-gradient(rgba(255, 255, 255, .06) 0% 25%, transparent 0% 50%) 0 0 / 10px 10px,
+    repeating-conic-gradient(rgba(255, 255, 255, .04) 0% 25%, transparent 0% 50%) 0 0 / 10px 10px,
     linear-gradient(140deg, var(--cover), var(--cover-dark) 78%);
   transform: translateZ(-60px);
   box-shadow:
-    inset 3px 3px 0 rgba(255, 255, 255, .10),
-    inset -3px -3px 0 rgba(0, 0, 0, .22),
-    2px 2px 0 var(--cover-dark),
-    4px 4px 0 var(--cover-dark),
-    6px 6px 0 var(--cover-dark),
-    8px 8px 0 var(--cover-dark),
-    10px 10px 0 rgba(23, 69, 44, .4),
-    13px 14px 0 rgba(0, 0, 0, .18);
+    inset 0 0 0 1px rgba(0, 0, 0, .10),
+    5px 6px 0 var(--cover-dark),
+    10px 14px 24px rgba(0, 0, 0, .14);
 }
 /* Page surface: profile left, content right, spine shading in the middle */
 .shell::after {
@@ -81,21 +76,19 @@ body {
   background:
     linear-gradient(90deg,
       var(--paper) 0,
-      var(--paper) calc(var(--spine) - 7px),
-      var(--spine-shade) calc(var(--spine) - 2px),
+      var(--paper) calc(var(--spine) - 5px),
+      var(--spine-shade) calc(var(--spine) - 1px),
       var(--spine-shade) var(--spine),
-      var(--spine-shade) calc(var(--spine) + 2px),
-      var(--paper) calc(var(--spine) + 8px),
+      var(--spine-shade) calc(var(--spine) + 1px),
+      var(--paper) calc(var(--spine) + 5px),
       var(--paper) 100%),
     var(--grain);
   background-color: var(--paper);
   transform: translateZ(-40px);
   box-shadow:
     inset 0 0 0 1px var(--rule),
-    inset 2px 2px 0 var(--px-hi),
-    2px 2px 0 var(--page-edge),
-    4px 4px 0 var(--page-edge-2),
-    6px 7px 0 rgba(0, 0, 0, .12);
+    3px 3px 0 var(--page-edge),
+    7px 10px 18px rgba(0, 0, 0, .08);
 }
 .profile, .portfolio {
   position: relative;
@@ -106,10 +99,13 @@ body {
   .profile {
     transform: rotateY(calc(var(--hinge) * -1)) translateZ(10px);
     transform-origin: 100% 50%;
+    padding-inline-start: .65rem;
   }
   .portfolio {
     transform: rotateY(var(--hinge)) translateZ(10px);
     transform-origin: 0 50%;
+    padding-inline-end: .65rem;
+    border-left-color: transparent;
   }
 }
 
@@ -599,6 +595,9 @@ html, .dialog-body { scrollbar-width: thin; scrollbar-color: var(--page-edge-2) 
 /* Flat mode: back to exactly the original site — every pixel-3D
    treatment above is switched off, not just the book shell */
 body.book-flat { background: var(--grain) var(--paper); perspective: none; }
+body.book-flat .shell { width: min(81rem, calc(100% - 2 * var(--gutter))); }
+body.book-flat .profile, body.book-flat .portfolio { padding-inline: 0; }
+body.book-flat .portfolio { border-left-color: var(--rule); }
 body.book-flat .shell::before, body.book-flat .shell::after { display: none; }
 body.book-flat :is(.shell, .profile, .portfolio, .profile-photo, .profile-name, .profile-location,
   .profile-controls, .profile-social, .page-title, .index-heading, .foot) { transform: none; }
@@ -697,21 +696,29 @@ body.book-flat .prose td { border: 0; border-bottom: 1px solid var(--rule); padd
     display: flex;
     justify-content: center;
   }
-  .shell { transform: none; }
+  /* Tidy mobile nav: full-width rows, fixed icon slot so every label
+     starts on the same vertical line in both columns */
+  .nav-list { column-gap: 1rem; row-gap: .1rem; }
+  .nav-list > li { display: flex; }
+  .nav-link { flex: 1; padding-inline: .5rem; }
+  .nav-link svg { flex: none; inline-size: 1.15em; }
+  .nav-list > li:last-child:nth-child(odd) .nav-link { flex: none; }
+  .shell { transform: none; width: calc(100% - 3rem); }
+  .profile, .portfolio { padding-inline: .55rem; }
   .shell::before {
-    inset: -12px -10px -14px;
+    inset: -16px -13px -18px;
     box-shadow:
-      2px 2px 0 rgba(0, 0, 0, .25),
-      4px 4px 0 rgba(0, 0, 0, .18),
-      6px 7px 0 rgba(0, 0, 0, .12);
+      inset 0 0 0 1px rgba(0, 0, 0, .10),
+      3px 4px 0 var(--cover-dark),
+      6px 10px 16px rgba(0, 0, 0, .12);
   }
   .shell::after {
-    inset: -6px -5px -7px;
+    inset: -9px -8px -11px;
     background: var(--grain);
     background-color: var(--paper);
     box-shadow:
-      2px 2px 0 var(--page-edge),
-      4px 4px 0 var(--page-edge-2);
+      inset 0 0 0 1px var(--rule),
+      2px 2px 0 var(--page-edge);
   }
   .profile-photo {
     box-shadow:

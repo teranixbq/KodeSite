@@ -49,9 +49,9 @@
     if (suspended || root.dataset.themeWave) { raf = 0; return; }
     currentX += (targetX - currentX) * 0.06;
     currentY += (targetY - currentY) * 0.06;
-    root.style.setProperty('--book-ry', `${(currentX * 2.2).toFixed(3)}deg`);
-    root.style.setProperty('--book-rx', `${(1.2 + currentY * 1.4).toFixed(3)}deg`);
-    root.style.setProperty('--hinge', `${(2.6 + Math.abs(currentX) * 0.9).toFixed(3)}deg`);
+    root.style.setProperty('--book-ry', `${(currentX * 0.9).toFixed(3)}deg`);
+    root.style.setProperty('--book-rx', `${(0.5 + currentY * 0.6).toFixed(3)}deg`);
+    root.style.setProperty('--hinge', `${(1.4 + Math.abs(currentX) * 0.4).toFixed(3)}deg`);
     if (Math.abs(targetX - currentX) > 0.001 || Math.abs(targetY - currentY) > 0.001) {
       raf = requestAnimationFrame(apply);
     } else {
