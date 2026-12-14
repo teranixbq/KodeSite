@@ -4,8 +4,8 @@
    stepped pixel shadows, and original elements lifting on hover. */
 :root {
   --book-ry: 0deg;
-  --book-rx: 1.2deg;
-  --hinge: 2.6deg;
+  --book-rx: .5deg;
+  --hinge: 1.4deg;
   --spine: calc(24% + 1.15rem);
   --page-edge: #c9c0a4;
   --page-edge-2: #a79d7d;
@@ -31,7 +31,7 @@
 html { overflow-x: clip; }
 body {
   perspective: 1700px;
-  perspective-origin: 50% 16%;
+  perspective-origin: 50% 30%;
   overflow-x: clip;
   background:
     radial-gradient(ellipse 90% 55% at 50% -5%, rgba(255, 255, 255, .55), transparent 60%),
@@ -106,10 +106,12 @@ body {
   .profile {
     transform: rotateY(calc(var(--hinge) * -1)) translateZ(10px);
     transform-origin: 100% 50%;
+    padding-inline-start: .65rem;
   }
   .portfolio {
     transform: rotateY(var(--hinge)) translateZ(10px);
     transform-origin: 0 50%;
+    padding-inline-end: .65rem;
   }
 }
 
@@ -599,6 +601,8 @@ html, .dialog-body { scrollbar-width: thin; scrollbar-color: var(--page-edge-2) 
 /* Flat mode: back to exactly the original site — every pixel-3D
    treatment above is switched off, not just the book shell */
 body.book-flat { background: var(--grain) var(--paper); perspective: none; }
+body.book-flat .shell { width: min(81rem, calc(100% - 2 * var(--gutter))); }
+body.book-flat .profile, body.book-flat .portfolio { padding-inline: 0; }
 body.book-flat .shell::before, body.book-flat .shell::after { display: none; }
 body.book-flat :is(.shell, .profile, .portfolio, .profile-photo, .profile-name, .profile-location,
   .profile-controls, .profile-social, .page-title, .index-heading, .foot) { transform: none; }
@@ -697,16 +701,17 @@ body.book-flat .prose td { border: 0; border-bottom: 1px solid var(--rule); padd
     display: flex;
     justify-content: center;
   }
-  .shell { transform: none; }
+  .shell { transform: none; width: calc(100% - 3rem); }
+  .profile, .portfolio { padding-inline: .55rem; }
   .shell::before {
-    inset: -12px -10px -14px;
+    inset: -16px -13px -18px;
     box-shadow:
       2px 2px 0 rgba(0, 0, 0, .25),
       4px 4px 0 rgba(0, 0, 0, .18),
       6px 7px 0 rgba(0, 0, 0, .12);
   }
   .shell::after {
-    inset: -6px -5px -7px;
+    inset: -9px -8px -11px;
     background: var(--grain);
     background-color: var(--paper);
     box-shadow:
