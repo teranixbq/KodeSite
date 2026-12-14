@@ -4,8 +4,12 @@
   const root = document.documentElement;
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const finePointer = matchMedia('(pointer: fine)').matches;
-  let flat = false;
-  try { flat = localStorage.getItem('hfba-book3d') === 'flat'; } catch {}
+  // Default: flat (original design). A stored choice wins on later visits.
+  let flat = true;
+  try {
+    const saved = localStorage.getItem('hfba-book3d');
+    if (saved) flat = saved === 'flat';
+  } catch {}
 
   const button = document.createElement('button');
   button.type = 'button';
