@@ -9,10 +9,10 @@
   --spine: calc(24% + 1.15rem);
   --page-edge: #c9c0a4;
   --page-edge-2: #a79d7d;
-  --cover: #205c3d;
-  --cover-dark: #17452c;
+  --cover: #e9e5d9;
+  --cover-dark: #d8d2c0;
   --spine-shade: rgba(44, 44, 44, .17);
-  --desk: #e9edde;
+  --desk: #edeae3;
   /* Pixel-3D visual language: light/dark bevels + stepped extrusion */
   --px-hi: rgba(255, 255, 255, .55);
   --px-lo: rgba(44, 44, 44, .16);
@@ -20,8 +20,8 @@
 :root[data-theme='dark'] {
   --page-edge: #383838;
   --page-edge-2: #262626;
-  --cover: #143a28;
-  --cover-dark: #0a2116;
+  --cover: #222222;
+  --cover-dark: #171717;
   --spine-shade: rgba(255, 255, 255, .07);
   --desk: #050505;
   --px-hi: rgba(255, 255, 255, .10);
@@ -35,8 +35,8 @@ body {
   overflow-x: clip;
   background:
     radial-gradient(ellipse 90% 55% at 50% -5%, rgba(255, 255, 255, .55), transparent 60%),
-    radial-gradient(circle at 12% 8%, rgba(32, 92, 61, .10), transparent 42%),
-    radial-gradient(circle at 88% 4%, rgba(217, 164, 65, .10), transparent 40%),
+    radial-gradient(circle at 12% 8%, rgba(120, 110, 90, .08), transparent 42%),
+    radial-gradient(circle at 88% 4%, rgba(160, 140, 100, .08), transparent 40%),
     repeating-conic-gradient(rgba(44, 44, 44, .035) 0% 25%, transparent 0% 50%) 0 0 / 6px 6px,
     var(--grain) var(--desk);
 }
@@ -69,7 +69,7 @@ body {
     4px 4px 0 var(--cover-dark),
     6px 6px 0 var(--cover-dark),
     8px 8px 0 var(--cover-dark),
-    10px 10px 0 rgba(23, 69, 44, .4),
+    10px 10px 0 rgba(0, 0, 0, .16),
     13px 14px 0 rgba(0, 0, 0, .18);
 }
 /* Page surface: profile left, content right, spine shading in the middle */
