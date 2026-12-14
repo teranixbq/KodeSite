@@ -1,5 +1,5 @@
-// Parallax halus untuk buku terbuka + tombol mode datar.
-// Tidak mengubah DOM/layout situs; hanya mengatur variabel CSS kemiringan.
+// Gentle parallax for the open book + flat-mode button.
+// Does not change the site DOM/layout; only adjusts tilt CSS variables.
 (() => {
   const root = document.documentElement;
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -27,8 +27,8 @@
 
   if (reducedMotion || !finePointer) return;
   let targetX = 0, targetY = 0, currentX = 0, currentY = 0, raf = 0;
-  // Jeda parallax selama gelombang tema asli berjalan, agar tangkapan
-  // View Transition stabil dan animasi shoreline persis seperti semula.
+  // Pause parallax while the original theme wave runs, so the View
+  // Transition capture stays stable and the shoreline looks untouched.
   let suspended = false;
   const suspend = () => {
     suspended = true;

@@ -1,7 +1,7 @@
-/* Halaman asli sebagai buku terbuka 3D pixel.
-   Layout, urutan, dan isi tidak diubah — hanya diberi kedalaman:
-   sampul di belakang, halaman dengan ketebalan, engsel di garis tengah,
-   bayangan pixel bertingkat, dan elemen asli yang terangkat saat hover. */
+/* The original pages as an open 3D pixel book.
+   Layout, order, and content are unchanged — only depth is added:
+   a cover behind, pages with thickness, hinges at the center gutter,
+   stepped pixel shadows, and original elements lifting on hover. */
 :root {
   --book-ry: 0deg;
   --book-rx: 1.2deg;
@@ -13,7 +13,7 @@
   --cover-dark: #17452c;
   --spine-shade: rgba(44, 44, 44, .26);
   --desk: #e9edde;
-  /* Bahasa visual pixel 3D: bevel terang/gelap + ekstrusi bertingkat */
+  /* Pixel-3D visual language: light/dark bevels + stepped extrusion */
   --px-hi: rgba(255, 255, 255, .55);
   --px-lo: rgba(44, 44, 44, .16);
 }
@@ -51,8 +51,8 @@ body {
   transform-style: preserve-3d;
   transform: rotateX(var(--book-rx)) rotateY(var(--book-ry));
 }
-/* Sampul buku di belakang halaman (jauh di belakang bidang halaman
-   agar tidak menutupi konten yang miring ke belakang) */
+/* Book cover behind the pages (far behind the page plane
+   so it never covers content tilting backward) */
 .shell::before {
   content: '';
   position: absolute;
@@ -72,7 +72,7 @@ body {
     10px 10px 0 rgba(23, 69, 44, .4),
     13px 14px 0 rgba(0, 0, 0, .18);
 }
-/* Permukaan halaman: kiri profil, kanan konten, bayangan punggung di tengah */
+/* Page surface: profile left, content right, spine shading in the middle */
 .shell::after {
   content: '';
   position: absolute;
@@ -118,7 +118,7 @@ body {
   }
 }
 
-/* Elemen asli diberi kedalaman pixel */
+/* Original elements given pixel depth */
 .profile-photo {
   transform: translateZ(34px);
   box-shadow:
@@ -179,8 +179,8 @@ body {
 }
 .foot { transform: translateZ(12px); }
 
-/* Transisi hanya transform: warna harus berganti seketika agar
-   gelombang tema asli (shoreline) tetap bersih seperti semula */
+/* Transitions animate transform only: colors must switch instantly
+   so the original shoreline theme wave stays clean */
 .nav-link { transition: transform .18s ease; }
 .nav-link:hover, .nav-link:focus-visible {
   transform: translateX(4px) translateZ(18px);
@@ -549,7 +549,7 @@ details[open] > .disclosure { background: var(--surface); box-shadow: inset 3px 
 .prose a { text-decoration-color: var(--accent); text-underline-offset: 3px; }
 .prose a:hover { background: var(--surface); }
 
-/* Sentuhan akhir menyeluruh */
+/* Final polish pass */
 ::selection { background: var(--accent); color: var(--paper); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 html, .dialog-body { scrollbar-width: thin; scrollbar-color: var(--page-edge-2) transparent; }
@@ -579,11 +579,11 @@ html, .dialog-body { scrollbar-width: thin; scrollbar-color: var(--page-edge-2) 
   }
 }
 
-/* Toggle tema & skip-link harus tetap di atas buku yang bertransformasi */
+/* Theme toggle & skip-link must stay above the transformed book */
 .theme-toggle { z-index: 5; }
 .skip-link { z-index: 6; }
 
-/* Ikon toggle 3D di sebelah toggle mode gelap (gaya sama persis) */
+/* 3D toggle icon beside the dark-mode toggle (identical style) */
 .book-toggle {
   position: absolute;
   inset: .75rem calc(.75rem + var(--touch) + .25rem) auto auto;
@@ -604,7 +604,7 @@ html, .dialog-body { scrollbar-width: thin; scrollbar-color: var(--page-edge-2) 
 .book-toggle[aria-pressed='true'] { color: var(--accent); }
 .book-toggle[aria-pressed='false'] svg { opacity: .4; }
 
-/* Mode datar: kembali persis seperti situs asli */
+/* Flat mode: back to exactly the original site */
 body.book-flat { background: var(--grain) var(--paper); perspective: none; }
 body.book-flat .shell::before, body.book-flat .shell::after { display: none; }
 body.book-flat :is(.shell, .profile, .portfolio, .profile-photo, .profile-name, .profile-location,
@@ -612,7 +612,7 @@ body.book-flat :is(.shell, .profile, .portfolio, .profile-photo, .profile-name, 
 body.book-flat :is(.profile-name, .page-title, .index-heading) { text-shadow: none; }
 body.book-flat .profile, body.book-flat .portfolio { box-shadow: none; background: none; animation: none; }
 
-/* Ponsel: satu halaman, tetap berasa buku tanpa engsel miring */
+/* Phone: a single page, still book-like without tilted hinges */
 @media (max-width: 52.99rem) {
   .shell { transform: rotateX(.6deg); }
   .shell::before { inset: -30px -34px -34px; }
