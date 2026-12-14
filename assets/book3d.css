@@ -56,12 +56,12 @@ body {
 .shell::before {
   content: '';
   position: absolute;
-  inset: -26px -28px -30px;
+  inset: -30px -44px -36px;
   z-index: 0;
   background:
     repeating-conic-gradient(rgba(255, 255, 255, .06) 0% 25%, transparent 0% 50%) 0 0 / 10px 10px,
     linear-gradient(140deg, var(--cover), var(--cover-dark) 78%);
-  transform: translateZ(-100px);
+  transform: translateZ(-60px);
   box-shadow:
     inset 3px 3px 0 rgba(255, 255, 255, .10),
     inset -3px -3px 0 rgba(0, 0, 0, .22),
@@ -76,20 +76,20 @@ body {
 .shell::after {
   content: '';
   position: absolute;
-  inset: -14px -16px -18px;
+  inset: -18px -28px -22px;
   z-index: 0;
   background:
     linear-gradient(90deg,
       var(--paper) 0,
-      var(--paper) calc(var(--spine) - 14px),
-      var(--spine-shade) calc(var(--spine) - 3px),
+      var(--paper) calc(var(--spine) - 7px),
+      var(--spine-shade) calc(var(--spine) - 2px),
       var(--spine-shade) var(--spine),
-      var(--spine-shade) calc(var(--spine) + 4px),
-      var(--paper) calc(var(--spine) + 16px),
+      var(--spine-shade) calc(var(--spine) + 2px),
+      var(--paper) calc(var(--spine) + 8px),
       var(--paper) 100%),
     var(--grain);
   background-color: var(--paper);
-  transform: translateZ(-70px);
+  transform: translateZ(-40px);
   box-shadow:
     inset 0 0 0 1px var(--rule),
     inset 2px 2px 0 var(--px-hi),
@@ -106,12 +106,10 @@ body {
   .profile {
     transform: rotateY(calc(var(--hinge) * -1)) translateZ(10px);
     transform-origin: 100% 50%;
-    background: linear-gradient(90deg, transparent calc(100% - 12px), var(--spine-shade));
   }
   .portfolio {
     transform: rotateY(var(--hinge)) translateZ(10px);
     transform-origin: 0 50%;
-    background: linear-gradient(90deg, var(--spine-shade), transparent 12px);
   }
 }
 
@@ -127,12 +125,12 @@ body {
 }
 .profile-name {
   transform: translateZ(26px);
-  text-shadow: 2px 2px 0 var(--page-edge), 4px 4px 0 rgba(32, 92, 61, .16);
+  text-shadow: 1px 1px 0 var(--page-edge), 2px 2px 0 rgba(32, 92, 61, .16);
 }
 .profile-location, .profile-controls, .profile-social { transform: translateZ(18px); }
 .page-title, .index-heading {
   transform: translateZ(22px);
-  text-shadow: 2px 2px 0 var(--page-edge), 4px 4px 0 rgba(32, 92, 61, .14);
+  text-shadow: 1px 1px 0 var(--page-edge), 2px 2px 0 rgba(32, 92, 61, .14);
 }
 .page-title { display: flex; align-items: center; gap: .6rem; }
 .title-icon {
