@@ -1,0 +1,642 @@
+/* Halaman asli sebagai buku terbuka 3D pixel.
+   Layout, urutan, dan isi tidak diubah — hanya diberi kedalaman:
+   sampul di belakang, halaman dengan ketebalan, engsel di garis tengah,
+   bayangan pixel bertingkat, dan elemen asli yang terangkat saat hover. */
+:root {
+  --book-ry: 0deg;
+  --book-rx: 1.2deg;
+  --hinge: 2.6deg;
+  --spine: calc(24% + 1.15rem);
+  --page-edge: #c9c0a4;
+  --page-edge-2: #a79d7d;
+  --cover: #205c3d;
+  --cover-dark: #17452c;
+  --spine-shade: rgba(44, 44, 44, .26);
+  --desk: #e9edde;
+  /* Bahasa visual pixel 3D: bevel terang/gelap + ekstrusi bertingkat */
+  --px-hi: rgba(255, 255, 255, .55);
+  --px-lo: rgba(44, 44, 44, .16);
+}
+:root[data-theme='dark'] {
+  --page-edge: #383838;
+  --page-edge-2: #262626;
+  --cover: #143a28;
+  --cover-dark: #0a2116;
+  --spine-shade: rgba(255, 255, 255, .12);
+  --desk: #050505;
+  --px-hi: rgba(255, 255, 255, .10);
+  --px-lo: rgba(0, 0, 0, .45);
+}
+
+html { overflow-x: clip; }
+body {
+  perspective: 1700px;
+  perspective-origin: 50% 16%;
+  overflow-x: clip;
+  background:
+    radial-gradient(ellipse 90% 55% at 50% -5%, rgba(255, 255, 255, .55), transparent 60%),
+    radial-gradient(circle at 12% 8%, rgba(32, 92, 61, .10), transparent 42%),
+    radial-gradient(circle at 88% 4%, rgba(217, 164, 65, .10), transparent 40%),
+    repeating-conic-gradient(rgba(44, 44, 44, .035) 0% 25%, transparent 0% 50%) 0 0 / 6px 6px,
+    var(--grain) var(--desk);
+}
+:root[data-theme='dark'] body {
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -5%, rgba(128, 214, 154, .10), transparent 60%),
+    var(--desk);
+}
+
+.shell {
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--book-rx)) rotateY(var(--book-ry));
+}
+/* Sampul buku di belakang halaman (jauh di belakang bidang halaman
+   agar tidak menutupi konten yang miring ke belakang) */
+.shell::before {
+  content: '';
+  position: absolute;
+  inset: -60px -70px -70px;
+  z-index: 0;
+  background:
+    repeating-conic-gradient(rgba(255, 255, 255, .06) 0% 25%, transparent 0% 50%) 0 0 / 10px 10px,
+    linear-gradient(140deg, var(--cover), var(--cover-dark) 78%);
+  transform: translateZ(-100px);
+  box-shadow:
+    inset 3px 3px 0 rgba(255, 255, 255, .10),
+    inset -3px -3px 0 rgba(0, 0, 0, .22),
+    2px 2px 0 var(--cover-dark),
+    4px 4px 0 var(--cover-dark),
+    6px 6px 0 var(--cover-dark),
+    8px 8px 0 var(--cover-dark),
+    10px 10px 0 rgba(23, 69, 44, .4),
+    13px 14px 0 rgba(0, 0, 0, .18);
+}
+/* Permukaan halaman: kiri profil, kanan konten, bayangan punggung di tengah */
+.shell::after {
+  content: '';
+  position: absolute;
+  inset: -34px -42px -40px;
+  z-index: 0;
+  background:
+    linear-gradient(90deg,
+      var(--paper) 0,
+      var(--paper) calc(var(--spine) - 30px),
+      var(--spine-shade) calc(var(--spine) - 5px),
+      var(--spine-shade) var(--spine),
+      var(--spine-shade) calc(var(--spine) + 7px),
+      var(--paper) calc(var(--spine) + 32px),
+      var(--paper) 100%),
+    var(--grain);
+  background-color: var(--paper);
+  transform: translateZ(-70px);
+  box-shadow:
+    inset 0 0 0 1px var(--rule),
+    inset 2px 2px 0 var(--px-hi),
+    2px 2px 0 var(--page-edge),
+    4px 4px 0 var(--page-edge),
+    6px 6px 0 var(--page-edge-2),
+    8px 8px 0 var(--page-edge-2),
+    10px 10px 0 rgba(32, 92, 61, .16),
+    13px 14px 0 rgba(0, 0, 0, .14);
+}
+.profile, .portfolio {
+  position: relative;
+  z-index: 1;
+  transform-style: preserve-3d;
+}
+@media (min-width: 53rem) {
+  .profile {
+    transform: rotateY(calc(var(--hinge) * -1)) translateZ(10px);
+    transform-origin: 100% 50%;
+    background: linear-gradient(90deg, transparent calc(100% - 26px), var(--spine-shade));
+  }
+  .portfolio {
+    transform: rotateY(var(--hinge)) translateZ(10px);
+    transform-origin: 0 50%;
+    background: linear-gradient(90deg, var(--spine-shade), transparent 26px);
+  }
+}
+
+/* Elemen asli diberi kedalaman pixel */
+.profile-photo {
+  transform: translateZ(34px);
+  box-shadow:
+    0 0 0 3px var(--paper),
+    0 0 0 4px var(--border),
+    5px 5px 0 var(--page-edge),
+    10px 10px 0 rgba(32, 92, 61, .22),
+    14px 16px 0 rgba(0, 0, 0, .14);
+}
+.profile-name {
+  transform: translateZ(26px);
+  text-shadow: 2px 2px 0 var(--page-edge), 4px 4px 0 rgba(32, 92, 61, .16);
+}
+.profile-location, .profile-controls, .profile-social { transform: translateZ(18px); }
+.page-title, .index-heading {
+  transform: translateZ(22px);
+  text-shadow: 2px 2px 0 var(--page-edge), 4px 4px 0 rgba(32, 92, 61, .14);
+}
+.page-title { display: flex; align-items: center; gap: .6rem; }
+.title-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  inline-size: 1.3em;
+  block-size: 1.3em;
+  border: 1px solid var(--border);
+  background:
+    repeating-conic-gradient(rgba(44, 44, 44, .04) 0% 25%, transparent 0% 50%) 0 0 / 4px 4px,
+    var(--surface);
+  box-shadow:
+    inset 2px 2px 0 var(--px-hi),
+    inset -2px -2px 0 var(--px-lo),
+    1px 1px 0 var(--page-edge),
+    2px 2px 0 var(--page-edge),
+    3px 3px 0 var(--page-edge-2),
+    4px 4px 0 rgba(32, 92, 61, .2);
+  color: var(--accent);
+}
+.title-icon svg { font-size: .78em; filter: drop-shadow(1px 1px 0 rgba(32, 92, 61, .25)); }
+.page-head { box-shadow: 0 2px 0 var(--page-edge), 0 4px 0 var(--page-edge-2); }
+.index-heading { box-shadow: 0 2px 0 var(--page-edge), 0 3px 0 var(--page-edge-2); padding-bottom: .35rem; }
+.index-heading svg {
+  flex: none;
+  inline-size: 1.3em;
+  block-size: 1.3em;
+  padding: .16em;
+  border: 1px solid var(--border);
+  background:
+    repeating-conic-gradient(rgba(44, 44, 44, .04) 0% 25%, transparent 0% 50%) 0 0 / 4px 4px,
+    var(--surface);
+  box-shadow:
+    inset 2px 2px 0 var(--px-hi),
+    inset -2px -2px 0 var(--px-lo),
+    1px 1px 0 var(--page-edge),
+    2px 2px 0 var(--page-edge-2),
+    3px 3px 0 rgba(32, 92, 61, .2);
+  color: var(--accent);
+}
+.foot { transform: translateZ(12px); }
+
+/* Transisi hanya transform: warna harus berganti seketika agar
+   gelombang tema asli (shoreline) tetap bersih seperti semula */
+.nav-link { transition: transform .18s ease; }
+.nav-link:hover, .nav-link:focus-visible {
+  transform: translateX(4px) translateZ(18px);
+  background: var(--surface);
+  box-shadow: -4px 4px 0 rgba(32, 92, 61, .18);
+}
+.nav-link[aria-current] {
+  background: var(--surface);
+  box-shadow: inset 4px 0 0 var(--accent);
+}
+.social-link {
+  background: var(--paper);
+  box-shadow:
+    inset 2px 2px 0 var(--px-hi),
+    inset -2px -2px 0 var(--px-lo),
+    1px 1px 0 var(--page-edge),
+    2px 2px 0 var(--page-edge),
+    3px 3px 0 var(--page-edge-2);
+  transition: transform .18s ease;
+}
+.social-link:hover {
+  transform: translateY(-2px) translateZ(16px);
+  box-shadow:
+    inset 2px 2px 0 var(--px-hi),
+    inset -2px -2px 0 var(--px-lo),
+    2px 2px 0 var(--page-edge),
+    4px 4px 0 var(--page-edge),
+    6px 6px 0 var(--page-edge-2),
+    7px 8px 0 rgba(32, 92, 61, .18);
+}
+.social-link:active { transform: translate(2px, 2px); box-shadow: inset 2px 2px 0 var(--px-lo), 1px 1px 0 var(--page-edge); }
+
+.resume-entry, .gallery li, details {
+  transition: transform .18s ease;
+}
+.resume-entry:hover {
+  transform: translateZ(14px);
+  background: var(--surface);
+  box-shadow: inset 3px 0 0 var(--accent), -5px 5px 0 rgba(32, 92, 61, .12);
+}
+.resume-entry h3 {
+  background-image: linear-gradient(var(--accent), var(--accent));
+  background-size: 0% 2px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  transition: background-size .3s cubic-bezier(.22, 1, .36, 1);
+}
+.resume-entry:hover h3 { background-size: 100% 2px; }
+details:hover { transform: translateZ(10px); }
+.disclosure::after { transition: transform .25s cubic-bezier(.22, 1, .36, 1); }
+.disclosure:hover { background: var(--surface); }
+details[open] > .disclosure { background: var(--surface); box-shadow: inset 3px 0 0 var(--accent); }
+.issuer-mark {
+  border: 1px solid var(--border);
+  background: var(--paper);
+  padding: 3px;
+  box-shadow:
+    inset 2px 2px 0 var(--px-hi),
+    inset -2px -2px 0 var(--px-lo),
+    1px 1px 0 var(--page-edge),
+    2px 2px 0 var(--page-edge-2),
+    3px 3px 0 rgba(32, 92, 61, .16);
+}
+.certificate-entry { transition: transform .18s ease; }
+.certificate-entry:hover { transform: translateX(3px); }
+.certificate-entry a { transition: transform .18s ease; }
+.cover-frame {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow:
+    inset 2px 2px 0 var(--px-hi),
+    inset -2px -2px 0 var(--px-lo),
+    1px 1px 0 var(--page-edge),
+    2px 2px 0 var(--page-edge),
+    3px 3px 0 var(--page-edge),
+    4px 4px 0 var(--page-edge-2),
+    5px 5px 0 var(--page-edge-2),
+    6px 6px 0 rgba(32, 92, 61, .16),
+    8px 9px 0 rgba(0, 0, 0, .10);
+  transition: transform .25s cubic-bezier(.22, 1, .36, 1);
+}
+.cover-frame .cover {
+  display: block;
+  inline-size: 100%;
+  border: 0;
+  transition: transform .4s cubic-bezier(.22, 1, .36, 1);
+}
+.gallery-item:hover .cover-frame, .gallery-item:focus-visible .cover-frame {
+  transform: translateY(-4px) translateZ(22px) rotateX(2.5deg) rotateY(-1deg);
+  box-shadow:
+    inset 2px 2px 0 var(--px-hi),
+    inset -2px -2px 0 var(--px-lo),
+    2px 2px 0 var(--page-edge),
+    4px 4px 0 var(--page-edge),
+    6px 6px 0 var(--page-edge),
+    8px 8px 0 var(--page-edge-2),
+    10px 10px 0 var(--page-edge-2),
+    12px 12px 0 rgba(32, 92, 61, .18),
+    15px 17px 0 rgba(0, 0, 0, .12);
+}
+.gallery-item:hover .cover, .gallery-item:focus-visible .cover { transform: scale(1.04); }
+.gallery-item .row-title {
+  background-image: linear-gradient(var(--accent), var(--accent));
+  background-size: 0% 2px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  transition: background-size .3s cubic-bezier(.22, 1, .36, 1);
+}
+.gallery-item:hover .row-title, .gallery-item:focus-visible .row-title { background-size: 100% 2px; }
+.gallery-item:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.article-meta { align-items: center; }
+.source-tag {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  padding: .02rem .4rem;
+  box-shadow:
+    inset 1px 1px 0 var(--px-hi),
+    inset -1px -1px 0 var(--px-lo),
+    1px 1px 0 var(--page-edge),
+    2px 2px 0 var(--page-edge-2);
+}
+.plain-button, .pagination button, .archive-tools input {
+  box-shadow:
+    inset 2px 2px 0 var(--px-hi),
+    inset -2px -2px 0 var(--px-lo),
+    1px 1px 0 var(--page-edge),
+    2px 2px 0 var(--page-edge),
+    3px 3px 0 var(--page-edge-2),
+    4px 4px 0 rgba(32, 92, 61, .16);
+}
+.plain-button, .pagination button { transition: transform .15s ease; }
+:is(.plain-button, .pagination button):hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 2px 2px 0 var(--px-hi),
+    inset -2px -2px 0 var(--px-lo),
+    2px 2px 0 var(--page-edge),
+    4px 4px 0 var(--page-edge),
+    6px 6px 0 var(--page-edge-2),
+    7px 8px 0 rgba(32, 92, 61, .18);
+}
+:is(.plain-button, .pagination button):active {
+  transform: translate(3px, 3px);
+  box-shadow: inset 2px 2px 0 var(--px-lo), inset -1px -1px 0 var(--px-hi), 1px 1px 0 var(--page-edge);
+}
+.pagination [aria-current] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--paper);
+  text-decoration: none;
+  box-shadow:
+    inset 2px 2px 0 rgba(255, 255, 255, .25),
+    inset -2px -2px 0 rgba(0, 0, 0, .2),
+    1px 1px 0 rgba(32, 92, 61, .5),
+    2px 2px 0 rgba(32, 92, 61, .5),
+    3px 3px 0 rgba(32, 92, 61, .35);
+}
+.archive-tools input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  box-shadow: 4px 4px 0 rgba(32, 92, 61, .2);
+}
+.paper-table {
+  background: var(--paper);
+  box-shadow:
+    inset 2px 2px 0 var(--px-hi),
+    2px 2px 0 var(--page-edge),
+    4px 4px 0 var(--page-edge),
+    6px 6px 0 var(--page-edge-2),
+    8px 8px 0 rgba(32, 92, 61, .14);
+}
+.paper-table th { border-bottom: 2px solid var(--ink); box-shadow: 0 2px 0 var(--page-edge), 0 3px 0 var(--page-edge-2); }
+.paper-table tbody tr:hover { background: var(--surface); }
+.paper-table :is(td:nth-child(2), td:nth-child(3)) { font-variant-numeric: tabular-nums; }
+.paper-title {
+  background-image: linear-gradient(var(--accent), var(--accent));
+  background-size: 0% 2px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  transition: background-size .3s cubic-bezier(.22, 1, .36, 1);
+}
+.paper-table tr:hover .paper-title, .paper-title:focus-visible { background-size: 100% 2px; }
+.foot {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  border-top: 1px solid var(--rule);
+  box-shadow: 0 -3px 0 -2px var(--page-edge);
+}
+.foot::before {
+  content: '';
+  flex: none;
+  inline-size: .5em;
+  block-size: .5em;
+  background: var(--accent);
+  box-shadow: 2px 2px 0 var(--page-edge);
+}
+.project-dialog {
+  box-shadow:
+    inset 3px 3px 0 var(--px-hi),
+    inset -3px -3px 0 var(--px-lo),
+    2px 2px 0 var(--page-edge),
+    4px 4px 0 var(--page-edge),
+    6px 6px 0 var(--page-edge),
+    8px 8px 0 var(--page-edge-2),
+    10px 10px 0 var(--page-edge-2),
+    12px 12px 0 var(--page-edge-2),
+    14px 14px 0 rgba(32, 92, 61, .2),
+    17px 19px 0 rgba(0, 0, 0, .16),
+    0 24px 60px rgba(0, 0, 0, .3);
+}
+.project-dialog[open] { animation: dialog-in .28s cubic-bezier(.22, 1, .36, 1); }
+.project-dialog::backdrop {
+  background: radial-gradient(ellipse at 50% 40%, rgba(23, 69, 44, .45), rgba(0, 0, 0, .62) 75%);
+  backdrop-filter: blur(3px) saturate(.92);
+  animation: backdrop-in .28s ease-out;
+}
+@keyframes dialog-in {
+  from { opacity: 0; transform: translateY(16px) scale(.975); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.dialog-head {
+  background:
+    repeating-conic-gradient(rgba(44, 44, 44, .04) 0% 25%, transparent 0% 50%) 0 0 / 5px 5px,
+    linear-gradient(180deg, var(--surface), var(--paper));
+  box-shadow: 0 2px 0 var(--page-edge), 0 4px 0 var(--page-edge-2);
+}
+.dialog-title-wrap { display: flex; align-items: center; gap: .6rem; min-width: 0; }
+.dialog-title-wrap .title-icon { inline-size: 2rem; block-size: 2rem; }
+.dialog-title-wrap .title-icon svg { font-size: 1.15rem; }
+.dialog-head h2 { text-shadow: 2px 2px 0 var(--page-edge); }
+.dialog-head .plain-button:hover {
+  background: var(--surface);
+  background: color-mix(in srgb, var(--accent) 14%, var(--paper));
+  border-color: var(--accent);
+}
+.dialog-body { overscroll-behavior: contain; }
+.project-content > p:first-of-type { font-size: 1.12rem; font-weight: 700; line-height: 1.5; }
+.tech-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  list-style: none;
+  margin: .55rem 0 .2rem;
+  padding: 0;
+}
+.tech-chips li {
+  border: 1px solid var(--border);
+  background:
+    repeating-conic-gradient(rgba(44, 44, 44, .04) 0% 25%, transparent 0% 50%) 0 0 / 4px 4px,
+    var(--surface);
+  padding: .12rem .55rem;
+  font-size: .82rem;
+  box-shadow:
+    inset 2px 2px 0 var(--px-hi),
+    inset -2px -2px 0 var(--px-lo),
+    1px 1px 0 var(--page-edge),
+    2px 2px 0 var(--page-edge-2),
+    3px 3px 0 rgba(32, 92, 61, .16);
+}
+.repo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  padding: .35rem .7rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow:
+    inset 2px 2px 0 var(--px-hi),
+    inset -2px -2px 0 var(--px-lo),
+    1px 1px 0 var(--page-edge),
+    2px 2px 0 var(--page-edge),
+    3px 3px 0 var(--page-edge-2),
+    4px 4px 0 rgba(32, 92, 61, .16);
+  transition: transform .15s ease;
+}
+.repo-link:hover {
+  background: var(--surface);
+  background: color-mix(in srgb, var(--accent) 12%, var(--paper));
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow:
+    inset 2px 2px 0 var(--px-hi),
+    inset -2px -2px 0 var(--px-lo),
+    2px 2px 0 var(--page-edge),
+    4px 4px 0 var(--page-edge),
+    6px 6px 0 var(--page-edge-2),
+    7px 8px 0 rgba(32, 92, 61, .18);
+}
+.repo-link:active {
+  transform: translate(3px, 3px);
+  box-shadow: inset 2px 2px 0 var(--px-lo), inset -1px -1px 0 var(--px-hi), 1px 1px 0 var(--page-edge);
+}
+.project-content .cover-frame { margin-block: 1rem; }
+.project-content :is(h3, h4), .prose :is(h2, h3, h4) {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  margin-top: 1.5rem;
+  padding-bottom: .3rem;
+  border-bottom: 1px solid var(--rule);
+  box-shadow: 0 2px 0 var(--page-edge), 0 3px 0 var(--page-edge-2);
+}
+.project-content :is(h3, h4)::before, .prose :is(h2, h3, h4)::before {
+  content: '';
+  flex: none;
+  inline-size: .5em;
+  block-size: .5em;
+  background: var(--accent);
+  box-shadow:
+    inset 1px 1px 0 rgba(255, 255, 255, .35),
+    inset -1px -1px 0 rgba(0, 0, 0, .2),
+    1px 1px 0 var(--page-edge),
+    2px 2px 0 var(--page-edge-2);
+}
+.prose { line-height: 1.75; }
+.prose p { margin-block: .7rem; }
+.prose ul { list-style: none; padding-inline-start: .2rem; }
+.prose li { position: relative; padding-inline-start: 1.15rem; margin-block: .32rem; }
+.prose li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  top: .52em;
+  inline-size: .42em;
+  block-size: .42em;
+  background: var(--accent);
+  box-shadow:
+    inset 1px 1px 0 rgba(255, 255, 255, .35),
+    inset -1px -1px 0 rgba(0, 0, 0, .2),
+    1px 1px 0 var(--page-edge),
+    2px 2px 0 var(--page-edge-2);
+}
+.prose li li::before { background: var(--page-edge-2); }
+.prose ol { padding-inline-start: 1.5rem; }
+.prose ol li { padding-inline-start: .3rem; }
+.prose ol li::before { content: none; }
+.prose ol li::marker { color: var(--accent); font-weight: 700; }
+.prose table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  background: var(--paper);
+  box-shadow:
+    2px 2px 0 var(--page-edge),
+    4px 4px 0 var(--page-edge),
+    6px 6px 0 var(--page-edge-2),
+    8px 8px 0 rgba(32, 92, 61, .14);
+}
+.prose th {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-bottom: 2px solid var(--ink);
+  padding: .4rem .6rem;
+  text-align: left;
+}
+.prose td { border: 1px solid var(--rule); padding: .4rem .6rem; }
+.prose tr:hover td { background: var(--surface); }
+.prose a { text-decoration-color: var(--accent); text-underline-offset: 3px; }
+.prose a:hover { background: var(--surface); }
+
+/* Sentuhan akhir menyeluruh */
+::selection { background: var(--accent); color: var(--paper); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+html, .dialog-body { scrollbar-width: thin; scrollbar-color: var(--page-edge-2) transparent; }
+::-webkit-scrollbar { inline-size: 10px; block-size: 10px; }
+::-webkit-scrollbar-thumb { background: var(--page-edge-2); border: 2px solid var(--paper); border-radius: 6px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+::-webkit-scrollbar-track { background: transparent; }
+.nav-link svg { transition: transform .18s ease; }
+.nav-link:hover svg, .nav-link:focus-visible svg { transform: translateX(1px) scale(1.08); }
+.nav-link[aria-current] svg { color: var(--accent); }
+.theme-toggle svg, .book-toggle svg { transition: transform .25s cubic-bezier(.22, 1, .36, 1); }
+.theme-toggle:hover svg, .book-toggle:hover svg { transform: rotate(-8deg) scale(1.06); }
+.profile { animation: content-in .45s cubic-bezier(.22, 1, .36, 1) both; }
+.portfolio { animation: content-in .55s cubic-bezier(.22, 1, .36, 1) both; }
+@keyframes content-in {
+  from { opacity: 0; translate: 0 10px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  html:not([data-theme-wave])::view-transition-old(root) { animation: vt-out .16s ease both; }
+  html:not([data-theme-wave])::view-transition-new(root) { animation: vt-in .24s cubic-bezier(.22, 1, .36, 1) both; }
+  @keyframes vt-out { to { opacity: 0; } }
+  @keyframes vt-in {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
+/* Toggle tema & skip-link harus tetap di atas buku yang bertransformasi */
+.theme-toggle { z-index: 5; }
+.skip-link { z-index: 6; }
+
+/* Ikon toggle 3D di sebelah toggle mode gelap (gaya sama persis) */
+.book-toggle {
+  position: absolute;
+  inset: .75rem calc(.75rem + var(--touch) + .25rem) auto auto;
+  display: grid;
+  place-items: center;
+  inline-size: var(--touch);
+  block-size: var(--touch);
+  border: 0;
+  border-radius: .25rem;
+  padding: 0;
+  color: var(--ink);
+  background: transparent;
+  z-index: 5;
+}
+.book-toggle svg { font-size: 1.25rem; }
+.book-toggle:hover { background: var(--surface); }
+.book-toggle:active { box-shadow: inset 0 -2px var(--accent); }
+.book-toggle[aria-pressed='true'] { color: var(--accent); }
+.book-toggle[aria-pressed='false'] svg { opacity: .4; }
+
+/* Mode datar: kembali persis seperti situs asli */
+body.book-flat { background: var(--grain) var(--paper); perspective: none; }
+body.book-flat .shell::before, body.book-flat .shell::after { display: none; }
+body.book-flat :is(.shell, .profile, .portfolio, .profile-photo, .profile-name, .profile-location,
+  .profile-controls, .profile-social, .page-title, .index-heading, .foot) { transform: none; }
+body.book-flat :is(.profile-name, .page-title, .index-heading) { text-shadow: none; }
+body.book-flat .profile, body.book-flat .portfolio { box-shadow: none; background: none; animation: none; }
+
+/* Ponsel: satu halaman, tetap berasa buku tanpa engsel miring */
+@media (max-width: 52.99rem) {
+  .shell { transform: rotateX(.6deg); }
+  .shell::before { inset: -30px -34px -34px; }
+  .shell::after {
+    inset: -18px -22px -22px;
+    background:
+      linear-gradient(90deg, var(--spine-shade), transparent 24px, var(--paper) 44px),
+      var(--grain);
+    background-color: var(--paper);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shell, .profile, .portfolio { transform: none; }
+  .nav-link, .social-link, .resume-entry, .gallery li, details, .gallery-item .cover, .dialog-head .plain-button,
+  .cover-frame, .gallery-item .row-title, .resume-entry h3, .paper-title, .disclosure::after,
+  .plain-button, .pagination button, .repo-link, .certificate-entry, .nav-link svg,
+  .theme-toggle svg, .book-toggle svg { transition: none; }
+  .project-dialog[open], .project-dialog::backdrop, .profile, .portfolio { animation: none; }
+  .gallery-item:hover .cover { transform: none; }
+}
+
+@media print {
+  body { background: #fff; perspective: none; }
+  .shell, .profile, .portfolio { transform: none; }
+  .shell::before, .shell::after, .book-toggle { display: none; }
+}

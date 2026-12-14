@@ -1,5 +1,5 @@
 {{ define "main" }}
-  <header class="page-head"><h1 class="page-title">{{ .Title }}</h1></header>
+  <header class="page-head"><h1 class="page-title">{{ partial "section-icon.html" "projects" }}<span>{{ .Title }}</span></h1></header>
   {{ with .RegularPages.ByDate.Reverse }}
     <div data-archive="6">
       {{ if gt (len .) 6 }}{{ partial "search.html" (dict "id" "projects" "label" "Search projects" "hint" "Project name or technology") }}{{ end }}
@@ -18,7 +18,7 @@
     </div>
     <dialog class="project-dialog" aria-labelledby="project-dialog-title">
       <header class="dialog-head">
-        <h2 id="project-dialog-title">Project details</h2>
+        <span class="dialog-title-wrap">{{ partial "section-icon.html" "projects" }}<h2 id="project-dialog-title">Project details</h2></span>
         <button class="plain-button" type="button" data-close autofocus>Close</button>
       </header>
       <div class="dialog-body" tabindex="0" role="region" aria-label="Project documentation" data-project-body></div>

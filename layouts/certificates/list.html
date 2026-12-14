@@ -1,5 +1,5 @@
 {{ define "main" }}
-  <header class="page-head"><h1 class="page-title">{{ .Title }}</h1></header>
+  <header class="page-head"><h1 class="page-title">{{ partial "section-icon.html" "certificates" }}<span>{{ .Title }}</span></h1></header>
   {{ with .Params.certificates }}
     {{ $certificates := . }}
     {{ $issuers := slice }}

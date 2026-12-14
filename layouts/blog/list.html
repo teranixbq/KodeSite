@@ -1,5 +1,5 @@
 {{ define "main" }}
-  <header class="page-head archive-head"><h1 class="page-title">{{ .Title }}</h1></header>
+  <header class="page-head archive-head"><h1 class="page-title">{{ partial "section-icon.html" "blog" }}<span>{{ .Title }}</span></h1></header>
   {{ $entries := slice }}
   {{ range slice "kodeteks" "sgeemu" }}
     {{ with index hugo.Data . }}{{ $entries = $entries | append .entries }}{{ end }}
@@ -12,10 +12,10 @@
           <li data-search="{{ .title }} {{ .source }}">
             <a class="gallery-item" href="{{ .url }}" target="_blank" rel="noopener noreferrer">
               {{ with $entry.thumbnail }}
-                <img class="cover article-cover" src="{{ . }}" width="1280" height="700" alt="" {{ if eq $index 0 }}fetchpriority="high"{{ else }}loading="lazy"{{ end }} decoding="async" referrerpolicy="no-referrer">
+                <span class="cover-frame"><img class="cover article-cover" src="{{ . }}" width="1280" height="700" alt="" {{ if eq $index 0 }}fetchpriority="high"{{ else }}loading="lazy"{{ end }} decoding="async" referrerpolicy="no-referrer"></span>
               {{ end }}
               <span class="row-title">{{ .title }}</span>
-              <span class="article-meta meta"><time datetime="{{ .date }}">{{ time.Format "2 Jan 2006" .date }}</time><span>{{ .source }}</span></span>
+              <span class="article-meta meta"><time datetime="{{ .date }}">{{ time.Format "2 Jan 2006" .date }}</time><span class="source-tag">{{ .source }}</span></span>
             </a>
           </li>
         {{ end }}
