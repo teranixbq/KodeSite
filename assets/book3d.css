@@ -56,24 +56,27 @@ body {
 .shell::before {
   content: '';
   position: absolute;
-  inset: -26px -38px -32px;
+  inset: -8px -62px -46px -8px;
   z-index: 0;
   background:
-    repeating-conic-gradient(rgba(255, 255, 255, .04) 0% 25%, transparent 0% 50%) 0 0 / 10px 10px,
+    repeating-conic-gradient(rgba(255, 255, 255, .05) 0% 25%, transparent 0% 50%) 0 0 / 10px 10px,
     linear-gradient(140deg, var(--cover), var(--cover-dark) 78%);
   transform: translateZ(-60px);
   box-shadow:
     inset 0 0 0 1px rgba(0, 0, 0, .10),
-    5px 6px 0 var(--cover-dark),
-    10px 14px 24px rgba(0, 0, 0, .14);
+    6px 7px 0 var(--cover-dark),
+    12px 14px 0 var(--cover-dark),
+    16px 22px 28px rgba(0, 0, 0, .16);
 }
 /* Page surface: profile left, content right, spine shading in the middle */
 .shell::after {
   content: '';
   position: absolute;
-  inset: -18px -28px -22px;
+  inset: -6px -28px -22px -6px;
   z-index: 0;
   background:
+    repeating-linear-gradient(90deg, transparent 0 2px, rgba(0, 0, 0, .06) 2px 3px) right top / 9px 100% no-repeat,
+    repeating-linear-gradient(0deg, transparent 0 2px, rgba(0, 0, 0, .06) 2px 3px) left bottom / 100% 9px no-repeat,
     linear-gradient(90deg,
       var(--paper) 0,
       var(--paper) calc(var(--spine) - 5px),
@@ -87,8 +90,9 @@ body {
   transform: translateZ(-40px);
   box-shadow:
     inset 0 0 0 1px var(--rule),
-    3px 3px 0 var(--page-edge),
-    7px 10px 18px rgba(0, 0, 0, .08);
+    4px 4px 0 var(--page-edge),
+    8px 8px 0 var(--page-edge-2),
+    10px 14px 20px rgba(0, 0, 0, .10);
 }
 .profile, .portfolio {
   position: relative;
@@ -111,13 +115,13 @@ body {
 
 /* Original elements given pixel depth */
 .profile-photo {
-  transform: translateZ(34px);
+  transform: translateZ(40px);
   box-shadow:
     0 0 0 3px var(--paper),
-    0 0 0 4px var(--border),
-    5px 5px 0 var(--page-edge),
-    10px 10px 0 rgba(32, 92, 61, .22),
-    14px 16px 0 rgba(0, 0, 0, .14);
+    0 0 0 5px var(--border),
+    6px 6px 0 var(--page-edge),
+    12px 12px 0 var(--page-edge-2),
+    18px 20px 0 rgba(0, 0, 0, .16);
 }
 .profile-name {
   transform: translateZ(26px);
@@ -689,43 +693,61 @@ body.book-flat .prose td { border: 0; border-bottom: 1px solid var(--rule); padd
    no tilt, so the content keeps the full width */
 @media (max-width: 52.99rem) {
   body { overflow-x: clip; }
-  /* Odd menu count: the last item sits centered on its own row */
+  /* Centered profile header on phones */
+  .profile { text-align: center; }
+  .profile-photo { margin-inline: auto; }
+  /* Toggles sit inside the page, evenly spaced */
+  .theme-toggle { top: 1.1rem; right: 1.1rem; }
+  .book-toggle { top: 1.1rem; right: calc(1.1rem + var(--touch) + .4rem); }
+  /* Mobile nav as a ruled table: cell borders keep every row tidy.
+     Odd menu count: the last item spans the row, centered */
+  .nav-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .nav-list > li { display: flex; border-bottom: 1px solid var(--rule); }
+  .nav-list > li:nth-child(odd) { border-right: 1px solid var(--rule); }
+  .nav-list > li:last-child { border-bottom: 0; }
+  .nav-link { flex: 1; padding: .55rem .6rem; }
+  .nav-link svg { flex: none; inline-size: 1.15em; }
   .nav-list > li:last-child:nth-child(odd) {
     grid-column: 1 / -1;
-    flex: 1 1 100%;
-    display: flex;
+    border-right: 0;
     justify-content: center;
   }
-  /* Tidy mobile nav: full-width rows, fixed icon slot so every label
-     starts on the same vertical line in both columns */
-  .nav-list { column-gap: 1rem; row-gap: .1rem; }
-  .nav-list > li { display: flex; }
-  .nav-link { flex: 1; padding-inline: .5rem; }
-  .nav-link svg { flex: none; inline-size: 1.15em; }
   .nav-list > li:last-child:nth-child(odd) .nav-link { flex: none; }
-  .shell { transform: none; width: calc(100% - 3rem); }
+  .shell { transform: none; width: calc(100% - 3.5rem); }
   .profile, .portfolio { padding-inline: .55rem; }
   .shell::before {
-    inset: -16px -13px -18px;
+    inset: -6px -24px -28px -6px;
     box-shadow:
       inset 0 0 0 1px rgba(0, 0, 0, .10),
-      3px 4px 0 var(--cover-dark),
-      6px 10px 16px rgba(0, 0, 0, .12);
+      5px 6px 0 var(--cover-dark),
+      10px 12px 0 var(--cover-dark),
+      12px 16px 20px rgba(0, 0, 0, .16);
   }
   .shell::after {
-    inset: -9px -8px -11px;
-    background: var(--grain);
+    inset: -5px -10px -14px -5px;
+    background:
+      repeating-linear-gradient(90deg, transparent 0 2px, rgba(0, 0, 0, .07) 2px 3px) right top / 8px 100% no-repeat,
+      repeating-linear-gradient(0deg, transparent 0 2px, rgba(0, 0, 0, .07) 2px 3px) left bottom / 100% 8px no-repeat,
+      var(--grain);
     background-color: var(--paper);
     box-shadow:
       inset 0 0 0 1px var(--rule),
-      2px 2px 0 var(--page-edge);
+      4px 4px 0 var(--page-edge),
+      8px 8px 0 var(--page-edge-2);
   }
   .profile-photo {
     box-shadow:
       0 0 0 3px var(--paper),
-      0 0 0 4px var(--border),
-      3px 3px 0 var(--page-edge),
-      6px 6px 0 rgba(32, 92, 61, .2);
+      0 0 0 5px var(--border),
+      4px 4px 0 var(--page-edge),
+      8px 8px 0 var(--page-edge-2),
+      12px 14px 0 rgba(0, 0, 0, .14);
   }
   .profile-name, .page-title, .index-heading { text-shadow: 1px 1px 0 var(--page-edge); }
   .cover-frame {
