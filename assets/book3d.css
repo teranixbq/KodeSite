@@ -56,21 +56,16 @@ body {
 .shell::before {
   content: '';
   position: absolute;
-  inset: -30px -44px -36px;
+  inset: -26px -38px -32px;
   z-index: 0;
   background:
-    repeating-conic-gradient(rgba(255, 255, 255, .06) 0% 25%, transparent 0% 50%) 0 0 / 10px 10px,
+    repeating-conic-gradient(rgba(255, 255, 255, .04) 0% 25%, transparent 0% 50%) 0 0 / 10px 10px,
     linear-gradient(140deg, var(--cover), var(--cover-dark) 78%);
   transform: translateZ(-60px);
   box-shadow:
-    inset 3px 3px 0 rgba(255, 255, 255, .10),
-    inset -3px -3px 0 rgba(0, 0, 0, .22),
-    2px 2px 0 var(--cover-dark),
-    4px 4px 0 var(--cover-dark),
-    6px 6px 0 var(--cover-dark),
-    8px 8px 0 var(--cover-dark),
-    10px 10px 0 rgba(0, 0, 0, .16),
-    13px 14px 0 rgba(0, 0, 0, .18);
+    inset 0 0 0 1px rgba(0, 0, 0, .10),
+    5px 6px 0 var(--cover-dark),
+    10px 14px 24px rgba(0, 0, 0, .14);
 }
 /* Page surface: profile left, content right, spine shading in the middle */
 .shell::after {
@@ -92,10 +87,8 @@ body {
   transform: translateZ(-40px);
   box-shadow:
     inset 0 0 0 1px var(--rule),
-    inset 2px 2px 0 var(--px-hi),
-    2px 2px 0 var(--page-edge),
-    4px 4px 0 var(--page-edge-2),
-    6px 7px 0 rgba(0, 0, 0, .12);
+    3px 3px 0 var(--page-edge),
+    7px 10px 18px rgba(0, 0, 0, .08);
 }
 .profile, .portfolio {
   position: relative;
@@ -713,17 +706,17 @@ body.book-flat .prose td { border: 0; border-bottom: 1px solid var(--rule); padd
   .shell::before {
     inset: -16px -13px -18px;
     box-shadow:
-      2px 2px 0 rgba(0, 0, 0, .25),
-      4px 4px 0 rgba(0, 0, 0, .18),
-      6px 7px 0 rgba(0, 0, 0, .12);
+      inset 0 0 0 1px rgba(0, 0, 0, .10),
+      3px 4px 0 var(--cover-dark),
+      6px 10px 16px rgba(0, 0, 0, .12);
   }
   .shell::after {
     inset: -9px -8px -11px;
     background: var(--grain);
     background-color: var(--paper);
     box-shadow:
-      2px 2px 0 var(--page-edge),
-      4px 4px 0 var(--page-edge-2);
+      inset 0 0 0 1px var(--rule),
+      2px 2px 0 var(--page-edge);
   }
   .profile-photo {
     box-shadow:
