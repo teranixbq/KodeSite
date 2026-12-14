@@ -11,7 +11,7 @@
   --page-edge-2: #a79d7d;
   --cover: #e9e5d9;
   --cover-dark: #d8d2c0;
-  --spine-shade: rgba(44, 44, 44, .17);
+  --spine-shade: rgba(44, 44, 44, .10);
   --desk: #edeae3;
   /* Pixel-3D visual language: light/dark bevels + stepped extrusion */
   --px-hi: rgba(255, 255, 255, .55);
@@ -22,7 +22,7 @@
   --page-edge-2: #262626;
   --cover: #222222;
   --cover-dark: #171717;
-  --spine-shade: rgba(255, 255, 255, .07);
+  --spine-shade: rgba(255, 255, 255, .05);
   --desk: #050505;
   --px-hi: rgba(255, 255, 255, .10);
   --px-lo: rgba(0, 0, 0, .45);
@@ -76,11 +76,11 @@ body {
   background:
     linear-gradient(90deg,
       var(--paper) 0,
-      var(--paper) calc(var(--spine) - 7px),
-      var(--spine-shade) calc(var(--spine) - 2px),
+      var(--paper) calc(var(--spine) - 5px),
+      var(--spine-shade) calc(var(--spine) - 1px),
       var(--spine-shade) var(--spine),
-      var(--spine-shade) calc(var(--spine) + 2px),
-      var(--paper) calc(var(--spine) + 8px),
+      var(--spine-shade) calc(var(--spine) + 1px),
+      var(--paper) calc(var(--spine) + 5px),
       var(--paper) 100%),
     var(--grain);
   background-color: var(--paper);
@@ -105,6 +105,7 @@ body {
     transform: rotateY(var(--hinge)) translateZ(10px);
     transform-origin: 0 50%;
     padding-inline-end: .65rem;
+    border-left-color: transparent;
   }
 }
 
@@ -596,6 +597,7 @@ html, .dialog-body { scrollbar-width: thin; scrollbar-color: var(--page-edge-2) 
 body.book-flat { background: var(--grain) var(--paper); perspective: none; }
 body.book-flat .shell { width: min(81rem, calc(100% - 2 * var(--gutter))); }
 body.book-flat .profile, body.book-flat .portfolio { padding-inline: 0; }
+body.book-flat .portfolio { border-left-color: var(--rule); }
 body.book-flat .shell::before, body.book-flat .shell::after { display: none; }
 body.book-flat :is(.shell, .profile, .portfolio, .profile-photo, .profile-name, .profile-location,
   .profile-controls, .profile-social, .page-title, .index-heading, .foot) { transform: none; }
