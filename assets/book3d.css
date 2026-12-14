@@ -701,6 +701,13 @@ body.book-flat .prose td { border: 0; border-bottom: 1px solid var(--rule); padd
     display: flex;
     justify-content: center;
   }
+  /* Tidy mobile nav: full-width rows, fixed icon slot so every label
+     starts on the same vertical line in both columns */
+  .nav-list { column-gap: 1rem; row-gap: .1rem; }
+  .nav-list > li { display: flex; }
+  .nav-link { flex: 1; padding-inline: .5rem; }
+  .nav-link svg { flex: none; inline-size: 1.15em; }
+  .nav-list > li:last-child:nth-child(odd) .nav-link { flex: none; }
   .shell { transform: none; width: calc(100% - 3rem); }
   .profile, .portfolio { padding-inline: .55rem; }
   .shell::before {
